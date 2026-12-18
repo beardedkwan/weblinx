@@ -1,0 +1,112 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.toolbar-title {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  margin-right: auto;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.toolbar-group {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.toolbar-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.toolbar-select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 0.78rem;
+  max-width: 170px;
+  min-width: 90px;
+  flex-shrink: 1;
+}
+
+.toolbar-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+@media (max-width: 1199px) {
+  .toolbar {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  .toolbar-title {
+    font-size: 14px;
+  }
+
+  .toolbar-group {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .toolbar-divider {
+    display: none;
+  }
+
+  .toolbar-btn span {
+    display: none;
+  }
+
+  .toolbar-btn {
+    padding: 6px;
+    min-width: 30px;
+    justify-content: center;
+  }
+
+  .toolbar-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .toolbar-select {
+    max-width: 135px;
+    min-width: 72px;
+    padding: 4px 6px;
+    font-size: 0.74rem;
+  }
+}

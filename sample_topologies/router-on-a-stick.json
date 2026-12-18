@@ -1,0 +1,652 @@
+{
+  "version": 1,
+  "savedAt": "2026-12-17T18:13:05.967Z",
+  "nodes": [
+    {
+      "id": "n_r88r55",
+      "type": "endpoint",
+      "name": "PC-1",
+      "x": 994.8596680745798,
+      "y": 466.8623570083456,
+      "ip": "192.168.10.2",
+      "subnetMask": "255.255.255.0"
+    },
+    {
+      "id": "n_bq99nf",
+      "type": "switch",
+      "name": "SW-1",
+      "x": 715.2154354406138,
+      "y": 461.8957328726944,
+      "ip": "",
+      "subnetMask": "",
+      "consoleState": {
+        "mode": "exec",
+        "activeInterface": null,
+        "activeVlanId": null,
+        "history": [
+          "en",
+          "config t",
+          "vlan 10",
+          "name alpha",
+          "exit",
+          "vlan 20",
+          "name bravo",
+          "exit",
+          "int fa0/2",
+          "sw mode access",
+          "sw access vlan 10",
+          "des LINK TO PC-1",
+          "exit",
+          "int fa0/3",
+          "sw mode access",
+          "sw access vlan 20",
+          "des LINK TO PC-2",
+          "exit",
+          "int fa0/1",
+          "sw mode trunk",
+          "sw trunk allowed vlan 10,20",
+          "des LINK TO R-1",
+          "end",
+          "wr"
+        ],
+        "historyIndex": 24,
+        "vlans": {
+          "1": {
+            "id": 1,
+            "name": "default",
+            "status": "active"
+          },
+          "10": {
+            "id": 10,
+            "name": "alpha",
+            "status": "active"
+          },
+          "20": {
+            "id": 20,
+            "name": "bravo",
+            "status": "active"
+          }
+        },
+        "ifaceConfig": {
+          "Fa0/1": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "LINK TO R-1",
+            "shutdown": false,
+            "switchportMode": "trunk",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "10,20"
+          },
+          "Fa0/2": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "LINK TO PC-1",
+            "shutdown": false,
+            "switchportMode": "access",
+            "accessVlan": 10,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Fa0/3": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "LINK TO PC-2",
+            "shutdown": false,
+            "switchportMode": "access",
+            "accessVlan": 20,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Fa0/4": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Fa0/5": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Fa0/6": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          }
+        },
+        "startupConfig": {
+          "hostname": "SW-1",
+          "ip": "",
+          "subnetMask": "",
+          "vlans": {
+            "1": {
+              "id": 1,
+              "name": "default",
+              "status": "active"
+            },
+            "10": {
+              "id": 10,
+              "name": "alpha",
+              "status": "active"
+            },
+            "20": {
+              "id": 20,
+              "name": "bravo",
+              "status": "active"
+            }
+          },
+          "ifaceConfig": {
+            "Fa0/1": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "LINK TO R-1",
+              "shutdown": false,
+              "switchportMode": "trunk",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "10,20"
+            },
+            "Fa0/2": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "LINK TO PC-1",
+              "shutdown": false,
+              "switchportMode": "access",
+              "accessVlan": 10,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Fa0/3": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "LINK TO PC-2",
+              "shutdown": false,
+              "switchportMode": "access",
+              "accessVlan": 20,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Fa0/4": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Fa0/5": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Fa0/6": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            }
+          }
+        },
+        "unsavedChanges": false,
+        "logs": [
+          "Basic Switch console0 is now available.",
+          "Press RETURN to get started.",
+          "",
+          {
+            "text": "[SW-1] en",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "SW-1(config)# vlan 10",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config-vlan)# name alpha",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "VLAN 10 name set to 'alpha'.",
+            "cls": ""
+          },
+          {
+            "text": "SW-1(config-vlan)# exit",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config)# vlan 20",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config-vlan)# name bravo",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "VLAN 20 name set to 'bravo'.",
+            "cls": ""
+          },
+          {
+            "text": "SW-1(config-vlan)# exit",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config)# int fa0/2",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config-if)# sw mode access",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config-if)# sw access vlan 10",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config-if)# des LINK TO PC-1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config-if)# exit",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config)# int fa0/3",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config-if)# sw mode access",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config-if)# sw access vlan 20",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config-if)# des LINK TO PC-2",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config-if)# exit",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config)# int fa0/1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config-if)# sw mode trunk",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config-if)# sw trunk allowed vlan 10,20",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config-if)# des LINK TO R-1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1(config-if)# end",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "SW-1# wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "n_y5e4hg",
+      "type": "router",
+      "name": "R-1",
+      "x": 713.3260928770372,
+      "y": 240.31872401588328,
+      "ip": "",
+      "subnetMask": "",
+      "consoleState": {
+        "mode": "exec",
+        "activeInterface": null,
+        "activeVlanId": null,
+        "history": [
+          "en",
+          "config t",
+          "int g0/0.10",
+          "encapsulation dot1q",
+          "encapsulation dot1q 10",
+          "ip address 192.168.10.1 255.255.255.0",
+          "des alpha gw",
+          "no shut",
+          "exit",
+          "int g0/0.20",
+          "encapsulation dot1q 20",
+          "ip address 192.168.20.1 255.255.255.0",
+          "des bravo gw",
+          "no shut",
+          "exit",
+          "int g0/0",
+          "no shut",
+          "end",
+          "wr"
+        ],
+        "historyIndex": 19,
+        "ifaceConfig": {
+          "Gig0/0": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Gig0/1": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": true,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Gig0/2": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": true,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Gig0/3": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": true,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Gig0/0.10": {
+            "ip": "192.168.10.1",
+            "mask": "255.255.255.0",
+            "dot1qVlan": 10,
+            "description": "alpha gw",
+            "shutdown": false
+          },
+          "Gig0/0.20": {
+            "ip": "192.168.20.1",
+            "mask": "255.255.255.0",
+            "dot1qVlan": 20,
+            "description": "bravo gw",
+            "shutdown": false
+          }
+        },
+        "ospf": {
+          "enabled": false,
+          "processId": null,
+          "routerId": null,
+          "networks": []
+        },
+        "staticRoutes": [],
+        "startupConfig": {
+          "hostname": "R-1",
+          "ip": "",
+          "subnetMask": "",
+          "ifaceConfig": {
+            "Gig0/0": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Gig0/1": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": true,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Gig0/2": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": true,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Gig0/3": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": true,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Gig0/0.10": {
+              "ip": "192.168.10.1",
+              "mask": "255.255.255.0",
+              "dot1qVlan": 10,
+              "description": "alpha gw",
+              "shutdown": false
+            },
+            "Gig0/0.20": {
+              "ip": "192.168.20.1",
+              "mask": "255.255.255.0",
+              "dot1qVlan": 20,
+              "description": "bravo gw",
+              "shutdown": false
+            }
+          },
+          "ospf": {
+            "enabled": false,
+            "processId": null,
+            "routerId": null,
+            "networks": []
+          },
+          "staticRoutes": []
+        },
+        "unsavedChanges": false,
+        "logs": [
+          "Router console0 is now available.",
+          "Press RETURN to get started.",
+          "",
+          {
+            "text": "[R-1] en",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config)# int g0/0.10",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# encapsulation dot1q ",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "% Invalid input detected at '^' marker.",
+            "cls": "console-line-err"
+          },
+          {
+            "text": "R-1(config-if)# encapsulation dot1q 10",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# ip address 192.168.10.1 255.255.255.0",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# des alpha gw",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# no shut",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "%LINK-3-UPDOWN: Interface Gig0/0.10, changed state to up",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config-if)# exit",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config)# int g0/0.20",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# encapsulation dot1q 20",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# ip address 192.168.20.1 255.255.255.0",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# des bravo gw",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# no shut",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "%LINK-3-UPDOWN: Interface Gig0/0.20, changed state to up",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config-if)# exit",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config)# int g0/0",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# no shut",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "%LINK-3-UPDOWN: Interface Gig0/0, changed state to up",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config-if)# end",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1# wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "n_ndhdvk",
+      "type": "endpoint",
+      "name": "PC-2",
+      "x": 443.8109396736231,
+      "y": 469.0181819160552,
+      "ip": "192.168.20.2",
+      "subnetMask": "255.255.255.0"
+    }
+  ],
+  "links": [
+    {
+      "id": "l_lvg7gs",
+      "from": "n_y5e4hg",
+      "fromIf": "Gig0/0",
+      "to": "n_bq99nf",
+      "toIf": "Fa0/1"
+    },
+    {
+      "id": "l_qya2n1",
+      "from": "n_bq99nf",
+      "fromIf": "Fa0/2",
+      "to": "n_r88r55",
+      "toIf": "Eth0"
+    },
+    {
+      "id": "l_j3673o",
+      "from": "n_ndhdvk",
+      "fromIf": "Eth0",
+      "to": "n_bq99nf",
+      "toIf": "Fa0/3"
+    }
+  ],
+  "notes": [],
+  "dialogPosition": null
+}

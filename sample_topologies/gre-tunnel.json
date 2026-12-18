@@ -1,0 +1,2181 @@
+{
+  "version": 1,
+  "savedAt": "2026-12-17T19:52:56.643Z",
+  "nodes": [
+    {
+      "id": "n_wwgrzb",
+      "type": "router",
+      "name": "R-1",
+      "x": 1025.5904687330071,
+      "y": 409.7586965207496,
+      "ip": "198.51.100.3",
+      "subnetMask": "255.255.255.254",
+      "consoleState": {
+        "mode": "config",
+        "activeInterface": null,
+        "activeVlanId": null,
+        "history": [
+          "en",
+          "config t",
+          "int g0/1",
+          "ip address 192.168.10.1 255.255.255.0",
+          "des subnet A gw",
+          "no shut",
+          "exit",
+          "int g0/0",
+          "ip address 198.51.100.2 255.255.255.254",
+          "des LINK TO R-3",
+          "no shut",
+          "end",
+          "wr",
+          "config t",
+          "int g0/0",
+          "ip address 198.51.100.3 255.255.255.254",
+          "no shut",
+          "end",
+          "wr",
+          "config t",
+          "router ospf 1",
+          "network 192.168.10.0 0.0.0.255 area 0",
+          "network 198.51.100.2 0.0.0.1 area 0",
+          "end",
+          "wr",
+          "config t",
+          "int tunnel1",
+          "ip address 203.0.113.43 255.255.255.254",
+          "tunnel source g0/2",
+          "tunnel destination 203.0.113.42",
+          "end",
+          "wr",
+          "config t",
+          "int tunnel1",
+          "no shut",
+          "end",
+          "wr",
+          "config t",
+          "ip route 192.168.20.0 255.255.255.0 tunnel1",
+          "do wr",
+          "int tunnel1",
+          "exit",
+          "show start",
+          "do show start",
+          "no ip route 192.168.20.0 255.255.255.0 Tunnel1",
+          "ip route 192.168.20.0 255.255.255.0 203.0.113.42",
+          "do wr"
+        ],
+        "historyIndex": 47,
+        "ifaceConfig": {
+          "Gig0/0": {
+            "ip": "198.51.100.3",
+            "mask": "255.255.255.254",
+            "dot1qVlan": null,
+            "description": "LINK TO R-3",
+            "shutdown": false,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Gig0/1": {
+            "ip": "192.168.10.1",
+            "mask": "255.255.255.0",
+            "dot1qVlan": null,
+            "description": "subnet A gw",
+            "shutdown": false,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Gig0/2": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": true,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Gig0/3": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": true,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Tunnel1": {
+            "ip": "203.0.113.43",
+            "mask": "255.255.255.254",
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "tunnel": {
+              "source": "Gig0/2",
+              "destination": "203.0.113.42",
+              "mode": "gre ip"
+            }
+          }
+        },
+        "ospf": {
+          "enabled": true,
+          "processId": 1,
+          "routerId": "198.51.100.3",
+          "networks": [
+            {
+              "networkInt": 3232238080,
+              "prefix": 24,
+              "networkAddress": "192.168.10.0",
+              "wildcardMask": "0.0.0.255",
+              "cidr": "192.168.10.0/24",
+              "area": 0
+            },
+            {
+              "networkInt": 3325256706,
+              "prefix": 31,
+              "networkAddress": "198.51.100.2",
+              "wildcardMask": "0.0.0.1",
+              "cidr": "198.51.100.2/31",
+              "area": 0
+            }
+          ]
+        },
+        "staticRoutes": [
+          {
+            "networkAddress": "192.168.20.0",
+            "networkInt": 3232240640,
+            "mask": "255.255.255.0",
+            "prefix": 24,
+            "cidr": "192.168.20.0/24",
+            "nextHop": "203.0.113.42",
+            "exitInterface": null,
+            "target": "203.0.113.42",
+            "distance": 1
+          }
+        ],
+        "startupConfig": {
+          "hostname": "R-1",
+          "ip": "198.51.100.3",
+          "subnetMask": "255.255.255.254",
+          "ifaceConfig": {
+            "Gig0/0": {
+              "ip": "198.51.100.3",
+              "mask": "255.255.255.254",
+              "dot1qVlan": null,
+              "description": "LINK TO R-3",
+              "shutdown": false,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Gig0/1": {
+              "ip": "192.168.10.1",
+              "mask": "255.255.255.0",
+              "dot1qVlan": null,
+              "description": "subnet A gw",
+              "shutdown": false,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Gig0/2": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": true,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Gig0/3": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": true,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Tunnel1": {
+              "ip": "203.0.113.43",
+              "mask": "255.255.255.254",
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "tunnel": {
+                "source": "Gig0/2",
+                "destination": "203.0.113.42",
+                "mode": "gre ip"
+              }
+            }
+          },
+          "ospf": {
+            "enabled": true,
+            "processId": 1,
+            "routerId": "198.51.100.3",
+            "networks": [
+              {
+                "networkInt": 3232238080,
+                "prefix": 24,
+                "networkAddress": "192.168.10.0",
+                "wildcardMask": "0.0.0.255",
+                "cidr": "192.168.10.0/24",
+                "area": 0
+              },
+              {
+                "networkInt": 3325256706,
+                "prefix": 31,
+                "networkAddress": "198.51.100.2",
+                "wildcardMask": "0.0.0.1",
+                "cidr": "198.51.100.2/31",
+                "area": 0
+              }
+            ]
+          },
+          "staticRoutes": [
+            {
+              "networkAddress": "192.168.20.0",
+              "networkInt": 3232240640,
+              "mask": "255.255.255.0",
+              "prefix": 24,
+              "cidr": "192.168.20.0/24",
+              "nextHop": "203.0.113.42",
+              "exitInterface": null,
+              "target": "203.0.113.42",
+              "distance": 1
+            }
+          ]
+        },
+        "unsavedChanges": false,
+        "logs": [
+          "Router console0 is now available.",
+          "Press RETURN to get started.",
+          "",
+          {
+            "text": "[R-1] en",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config)# int g0/1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# ip address 192.168.10.1 255.255.255.0",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# des subnet A gw",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# no shut",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "%LINK-3-UPDOWN: Interface Gig0/1, changed state to up",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config-if)# exit",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config)# int g0/0",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# ip address 198.51.100.2 255.255.255.254",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# des LINK TO R-3",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# no shut",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "%LINK-3-UPDOWN: Interface Gig0/0, changed state to up",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config-if)# end",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1# wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          },
+          {
+            "text": "R-1# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config)# int g0/0",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# ip address 198.51.100.3 255.255.255.254",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# no shut",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "%LINK-3-UPDOWN: Interface Gig0/0, changed state to up",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config-if)# end",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1# wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          },
+          {
+            "text": "R-1# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config)# router ospf 1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-router)# network 192.168.10.0 0.0.0.255 area 0",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-router)# network 198.51.100.2 0.0.0.1 area 0",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-router)# end",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1# wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          },
+          {
+            "text": "R-1# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config)# int tunnel1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# ip address 203.0.113.43 255.255.255.254",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# tunnel source g0/2",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# tunnel destination 203.0.113.42",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# end",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1# wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          },
+          {
+            "text": "R-1# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config)# int tunnel1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# no shut",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "%LINK-3-UPDOWN: Interface Tunnel1, changed state to up",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config-if)# end",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1# wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          },
+          {
+            "text": "R-1# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config)# ip route 192.168.20.0 255.255.255.0 tunnel1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config)# do wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (do wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config)# int tunnel1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config-if)# exit",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config)# show start",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "% Invalid input detected at '^' marker.",
+            "cls": "console-line-err"
+          },
+          {
+            "text": "R-1(config)# do show start",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Using NVRAM startup-config:",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "hostname R-1",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "interface Gig0/0",
+            "cls": ""
+          },
+          {
+            "text": " description LINK TO R-3",
+            "cls": ""
+          },
+          {
+            "text": " ip address 198.51.100.3 255.255.255.254",
+            "cls": ""
+          },
+          {
+            "text": " no shutdown",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "interface Gig0/1",
+            "cls": ""
+          },
+          {
+            "text": " description subnet A gw",
+            "cls": ""
+          },
+          {
+            "text": " ip address 192.168.10.1 255.255.255.0",
+            "cls": ""
+          },
+          {
+            "text": " no shutdown",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "interface Gig0/2",
+            "cls": ""
+          },
+          {
+            "text": " shutdown",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "interface Gig0/3",
+            "cls": ""
+          },
+          {
+            "text": " shutdown",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "interface Tunnel1",
+            "cls": ""
+          },
+          {
+            "text": " ip address 203.0.113.43 255.255.255.254",
+            "cls": ""
+          },
+          {
+            "text": " tunnel source Gig0/2",
+            "cls": ""
+          },
+          {
+            "text": " tunnel destination 203.0.113.42",
+            "cls": ""
+          },
+          {
+            "text": " tunnel mode gre ip",
+            "cls": ""
+          },
+          {
+            "text": " no shutdown",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "router ospf 1",
+            "cls": ""
+          },
+          {
+            "text": " router-id 198.51.100.3",
+            "cls": ""
+          },
+          {
+            "text": " network 192.168.10.0 0.0.0.255 area 0",
+            "cls": ""
+          },
+          {
+            "text": " network 198.51.100.2 0.0.0.1 area 0",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "ip route 192.168.20.0 255.255.255.0 Tunnel1",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "R-1(config)# no ip route 192.168.20.0 255.255.255.0 Tunnel1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config)# ip route 192.168.20.0 255.255.255.0 203.0.113.42",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-1(config)# do wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (do wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "n_mc9au0",
+      "type": "router",
+      "name": "R-2",
+      "x": 351,
+      "y": 407,
+      "ip": "192.168.20.1",
+      "subnetMask": "255.255.255.0",
+      "consoleState": {
+        "mode": "config",
+        "activeInterface": null,
+        "activeVlanId": null,
+        "history": [
+          "en",
+          "config t",
+          "int g0/1",
+          "ip address 198.51.100.0 255.255.255.254",
+          "des LINK TO R-3",
+          "no shut",
+          "exit",
+          "int g0/0",
+          "ip address 192.168.20.1 255.255.255.0",
+          "des SUBNET B GW",
+          "no shut",
+          "end",
+          "wr",
+          "config t",
+          "router ospf 1",
+          "network 198.51.100.0 0.0.0.1 area 0",
+          "network 192.168.20.0 0.0.0.255 area 1",
+          "end",
+          "wr",
+          "config t",
+          "int tunnel1",
+          "ip address 203.0.113.42 255.255.255.254",
+          "tunnel source g0/2",
+          "tunnel destination 203.0.113.43",
+          "no shut",
+          "end",
+          "wr",
+          "config t",
+          "ip route 192.168.10.0 255.255.255.0 tunnel1",
+          "do wr",
+          "do show start",
+          "no ip route 192.168.10.0 255.255.255.0 Tunnel1",
+          "ip route 192.168.10.0 255.255.255.0 203.0.113.43",
+          "do wr"
+        ],
+        "historyIndex": 34,
+        "ifaceConfig": {
+          "Gig0/0": {
+            "ip": "192.168.20.1",
+            "mask": "255.255.255.0",
+            "dot1qVlan": null,
+            "description": "SUBNET B GW",
+            "shutdown": false,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Gig0/1": {
+            "ip": "198.51.100.0",
+            "mask": "255.255.255.254",
+            "dot1qVlan": null,
+            "description": "LINK TO R-3",
+            "shutdown": false,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Gig0/2": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": true,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Gig0/3": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": true,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Tunnel1": {
+            "ip": "203.0.113.42",
+            "mask": "255.255.255.254",
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "tunnel": {
+              "source": "Gig0/2",
+              "destination": "203.0.113.43",
+              "mode": "gre ip"
+            }
+          }
+        },
+        "ospf": {
+          "enabled": true,
+          "processId": 1,
+          "routerId": "192.168.20.1",
+          "networks": [
+            {
+              "networkInt": 3325256704,
+              "prefix": 31,
+              "networkAddress": "198.51.100.0",
+              "wildcardMask": "0.0.0.1",
+              "cidr": "198.51.100.0/31",
+              "area": 0
+            },
+            {
+              "networkInt": 3232240640,
+              "prefix": 24,
+              "networkAddress": "192.168.20.0",
+              "wildcardMask": "0.0.0.255",
+              "cidr": "192.168.20.0/24",
+              "area": 1
+            }
+          ]
+        },
+        "staticRoutes": [
+          {
+            "networkAddress": "192.168.10.0",
+            "networkInt": 3232238080,
+            "mask": "255.255.255.0",
+            "prefix": 24,
+            "cidr": "192.168.10.0/24",
+            "nextHop": "203.0.113.43",
+            "exitInterface": null,
+            "target": "203.0.113.43",
+            "distance": 1
+          }
+        ],
+        "startupConfig": {
+          "hostname": "R-2",
+          "ip": "192.168.20.1",
+          "subnetMask": "255.255.255.0",
+          "ifaceConfig": {
+            "Gig0/0": {
+              "ip": "192.168.20.1",
+              "mask": "255.255.255.0",
+              "dot1qVlan": null,
+              "description": "SUBNET B GW",
+              "shutdown": false,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Gig0/1": {
+              "ip": "198.51.100.0",
+              "mask": "255.255.255.254",
+              "dot1qVlan": null,
+              "description": "LINK TO R-3",
+              "shutdown": false,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Gig0/2": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": true,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Gig0/3": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": true,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Tunnel1": {
+              "ip": "203.0.113.42",
+              "mask": "255.255.255.254",
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "tunnel": {
+                "source": "Gig0/2",
+                "destination": "203.0.113.43",
+                "mode": "gre ip"
+              }
+            }
+          },
+          "ospf": {
+            "enabled": true,
+            "processId": 1,
+            "routerId": "192.168.20.1",
+            "networks": [
+              {
+                "networkInt": 3325256704,
+                "prefix": 31,
+                "networkAddress": "198.51.100.0",
+                "wildcardMask": "0.0.0.1",
+                "cidr": "198.51.100.0/31",
+                "area": 0
+              },
+              {
+                "networkInt": 3232240640,
+                "prefix": 24,
+                "networkAddress": "192.168.20.0",
+                "wildcardMask": "0.0.0.255",
+                "cidr": "192.168.20.0/24",
+                "area": 1
+              }
+            ]
+          },
+          "staticRoutes": [
+            {
+              "networkAddress": "192.168.10.0",
+              "networkInt": 3232238080,
+              "mask": "255.255.255.0",
+              "prefix": 24,
+              "cidr": "192.168.10.0/24",
+              "nextHop": "203.0.113.43",
+              "exitInterface": null,
+              "target": "203.0.113.43",
+              "distance": 1
+            }
+          ]
+        },
+        "unsavedChanges": false,
+        "logs": [
+          "Router console0 is now available.",
+          "Press RETURN to get started.",
+          "",
+          {
+            "text": "[R-2] en",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-2(config)# int g0/1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config-if)# ip address 198.51.100.0 255.255.255.254",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config-if)# des LINK TO R-3",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config-if)# no shut",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "%LINK-3-UPDOWN: Interface Gig0/1, changed state to up",
+            "cls": ""
+          },
+          {
+            "text": "R-2(config-if)# exit",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config)# int g0/0",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config-if)# ip address 192.168.20.1 255.255.255.0",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config-if)# des SUBNET B GW",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config-if)# no shut",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "%LINK-3-UPDOWN: Interface Gig0/0, changed state to up",
+            "cls": ""
+          },
+          {
+            "text": "R-2(config-if)# end",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2# wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          },
+          {
+            "text": "R-2# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-2(config)# router ospf 1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config-router)# network 198.51.100.0 0.0.0.1 area 0",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config-router)# network 192.168.20.0 0.0.0.255 area 1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config-router)# end",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2# wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          },
+          {
+            "text": "R-2# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-2(config)# int tunnel1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config-if)# ip address 203.0.113.42 255.255.255.254",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config-if)# tunnel source g0/2",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config-if)# tunnel destination 203.0.113.43",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config-if)# no shut",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "%LINK-3-UPDOWN: Interface Tunnel1, changed state to up",
+            "cls": ""
+          },
+          {
+            "text": "R-2(config-if)# end",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2# wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          },
+          {
+            "text": "R-2# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-2(config)# ip route 192.168.10.0 255.255.255.0 tunnel1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config)# do wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (do wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          },
+          {
+            "text": "R-2(config)# do show start",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Using NVRAM startup-config:",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "hostname R-2",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "interface Gig0/0",
+            "cls": ""
+          },
+          {
+            "text": " description SUBNET B GW",
+            "cls": ""
+          },
+          {
+            "text": " ip address 192.168.20.1 255.255.255.0",
+            "cls": ""
+          },
+          {
+            "text": " no shutdown",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "interface Gig0/1",
+            "cls": ""
+          },
+          {
+            "text": " description LINK TO R-3",
+            "cls": ""
+          },
+          {
+            "text": " ip address 198.51.100.0 255.255.255.254",
+            "cls": ""
+          },
+          {
+            "text": " no shutdown",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "interface Gig0/2",
+            "cls": ""
+          },
+          {
+            "text": " shutdown",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "interface Gig0/3",
+            "cls": ""
+          },
+          {
+            "text": " shutdown",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "interface Tunnel1",
+            "cls": ""
+          },
+          {
+            "text": " ip address 203.0.113.42 255.255.255.254",
+            "cls": ""
+          },
+          {
+            "text": " tunnel source Gig0/2",
+            "cls": ""
+          },
+          {
+            "text": " tunnel destination 203.0.113.43",
+            "cls": ""
+          },
+          {
+            "text": " tunnel mode gre ip",
+            "cls": ""
+          },
+          {
+            "text": " no shutdown",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "router ospf 1",
+            "cls": ""
+          },
+          {
+            "text": " router-id 192.168.20.1",
+            "cls": ""
+          },
+          {
+            "text": " network 198.51.100.0 0.0.0.1 area 0",
+            "cls": ""
+          },
+          {
+            "text": " network 192.168.20.0 0.0.0.255 area 1",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "ip route 192.168.10.0 255.255.255.0 Tunnel1",
+            "cls": ""
+          },
+          {
+            "text": "!",
+            "cls": ""
+          },
+          {
+            "text": "R-2(config)# no ip route 192.168.10.0 255.255.255.0 Tunnel1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config)# ip route 192.168.10.0 255.255.255.0 203.0.113.43",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-2(config)# do wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (do wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "n_conuu8",
+      "type": "router",
+      "name": "R-3",
+      "x": 704.548969792875,
+      "y": 150.03001428724826,
+      "ip": "198.51.100.1",
+      "subnetMask": "255.255.255.254",
+      "consoleState": {
+        "mode": "exec",
+        "activeInterface": null,
+        "activeVlanId": null,
+        "history": [
+          "en",
+          "config t",
+          "int g0/1",
+          "ip address 198.51.100.2 255.255.255.254",
+          "end",
+          "wr",
+          "config t",
+          "int g0/1",
+          "des LINK TO R-1",
+          "no shut",
+          "end",
+          "wr",
+          "config t",
+          "int g0/0",
+          "ip address 198.51.100.1 255.255.255.254",
+          "des LINK TO R-2",
+          "no shut",
+          "end",
+          "wr",
+          "config t",
+          "router ospf 1",
+          "network 198.51.100.2 0.0.0.1 area 0",
+          "network 198.51.100.0 0.0.0.1 area 0",
+          "end",
+          "wr"
+        ],
+        "historyIndex": 25,
+        "ifaceConfig": {
+          "Gig0/0": {
+            "ip": "198.51.100.1",
+            "mask": "255.255.255.254",
+            "dot1qVlan": null,
+            "description": "LINK TO R-2",
+            "shutdown": false,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Gig0/1": {
+            "ip": "198.51.100.2",
+            "mask": "255.255.255.254",
+            "dot1qVlan": null,
+            "description": "LINK TO R-1",
+            "shutdown": false,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Gig0/2": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": true,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          },
+          "Gig0/3": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": true,
+            "switchportMode": null,
+            "accessVlan": null,
+            "trunkAllowedVlans": null
+          }
+        },
+        "ospf": {
+          "enabled": true,
+          "processId": 1,
+          "routerId": "198.51.100.1",
+          "networks": [
+            {
+              "networkInt": 3325256706,
+              "prefix": 31,
+              "networkAddress": "198.51.100.2",
+              "wildcardMask": "0.0.0.1",
+              "cidr": "198.51.100.2/31",
+              "area": 0
+            },
+            {
+              "networkInt": 3325256704,
+              "prefix": 31,
+              "networkAddress": "198.51.100.0",
+              "wildcardMask": "0.0.0.1",
+              "cidr": "198.51.100.0/31",
+              "area": 0
+            }
+          ]
+        },
+        "staticRoutes": [],
+        "startupConfig": {
+          "hostname": "R-3",
+          "ip": "198.51.100.1",
+          "subnetMask": "255.255.255.254",
+          "ifaceConfig": {
+            "Gig0/0": {
+              "ip": "198.51.100.1",
+              "mask": "255.255.255.254",
+              "dot1qVlan": null,
+              "description": "LINK TO R-2",
+              "shutdown": false,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Gig0/1": {
+              "ip": "198.51.100.2",
+              "mask": "255.255.255.254",
+              "dot1qVlan": null,
+              "description": "LINK TO R-1",
+              "shutdown": false,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Gig0/2": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": true,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            },
+            "Gig0/3": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": true,
+              "switchportMode": null,
+              "accessVlan": null,
+              "trunkAllowedVlans": null
+            }
+          },
+          "ospf": {
+            "enabled": true,
+            "processId": 1,
+            "routerId": "198.51.100.1",
+            "networks": [
+              {
+                "networkInt": 3325256706,
+                "prefix": 31,
+                "networkAddress": "198.51.100.2",
+                "wildcardMask": "0.0.0.1",
+                "cidr": "198.51.100.2/31",
+                "area": 0
+              },
+              {
+                "networkInt": 3325256704,
+                "prefix": 31,
+                "networkAddress": "198.51.100.0",
+                "wildcardMask": "0.0.0.1",
+                "cidr": "198.51.100.0/31",
+                "area": 0
+              }
+            ]
+          },
+          "staticRoutes": []
+        },
+        "unsavedChanges": false,
+        "logs": [
+          "Router console0 is now available.",
+          "Press RETURN to get started.",
+          "",
+          {
+            "text": "[R-3] en",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-3(config)# int g0/1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3(config-if)# ip address 198.51.100.2 255.255.255.254",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3(config-if)# end",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3# wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          },
+          {
+            "text": "R-3# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-3(config)# int g0/1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3(config-if)# des LINK TO R-1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3(config-if)# no shut",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "%LINK-3-UPDOWN: Interface Gig0/1, changed state to up",
+            "cls": ""
+          },
+          {
+            "text": "R-3(config-if)# end",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3# wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          },
+          {
+            "text": "R-3# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-3(config)# int g0/0",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3(config-if)# ip address 198.51.100.1 255.255.255.254",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3(config-if)# des LINK TO R-2",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3(config-if)# no shut",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "%LINK-3-UPDOWN: Interface Gig0/0, changed state to up",
+            "cls": ""
+          },
+          {
+            "text": "R-3(config-if)# end",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3# wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          },
+          {
+            "text": "R-3# config t",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Enter configuration commands, one per line. End with CNTL/Z.",
+            "cls": ""
+          },
+          {
+            "text": "R-3(config)# router ospf 1",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3(config-router)# network 198.51.100.2 0.0.0.1 area 0",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3(config-router)# network 198.51.100.0 0.0.0.1 area 0",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3(config-router)# end",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "R-3# wr",
+            "cls": "console-line-cmd"
+          },
+          {
+            "text": "Building configuration...",
+            "cls": ""
+          },
+          {
+            "text": "[OK] (wr -> startup-config saved to NVRAM)",
+            "cls": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "n_trir4k",
+      "type": "switch",
+      "name": "SW-1",
+      "x": 1029.3736963644674,
+      "y": 585.1147629773704,
+      "ip": "",
+      "subnetMask": "",
+      "consoleState": {
+        "mode": "user",
+        "activeInterface": null,
+        "activeVlanId": null,
+        "history": [],
+        "historyIndex": -1,
+        "vlans": {
+          "1": {
+            "id": 1,
+            "name": "default",
+            "status": "active"
+          }
+        },
+        "ifaceConfig": {
+          "Fa0/1": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Fa0/2": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Fa0/3": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Fa0/4": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Fa0/5": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Fa0/6": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Gi0/1": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Gi0/2": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          }
+        },
+        "startupConfig": {
+          "hostname": "SW-1",
+          "ip": "",
+          "subnetMask": "",
+          "vlans": {
+            "1": {
+              "id": 1,
+              "name": "default",
+              "status": "active"
+            }
+          },
+          "ifaceConfig": {
+            "Fa0/1": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Fa0/2": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Fa0/3": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Fa0/4": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Fa0/5": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Fa0/6": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Gi0/1": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Gi0/2": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            }
+          }
+        },
+        "unsavedChanges": false,
+        "logs": [
+          "Basic Switch console0 is now available.",
+          "Press RETURN to get started.",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "n_1hgqze",
+      "type": "switch",
+      "name": "SW-2",
+      "x": 346.8325566201652,
+      "y": 250.5159111509751,
+      "ip": "",
+      "subnetMask": "",
+      "consoleState": {
+        "mode": "user",
+        "activeInterface": null,
+        "activeVlanId": null,
+        "history": [],
+        "historyIndex": -1,
+        "vlans": {
+          "1": {
+            "id": 1,
+            "name": "default",
+            "status": "active"
+          }
+        },
+        "ifaceConfig": {
+          "Fa0/1": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Fa0/2": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Fa0/3": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Fa0/4": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Fa0/5": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Fa0/6": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Gi0/1": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          },
+          "Gi0/2": {
+            "ip": null,
+            "mask": null,
+            "dot1qVlan": null,
+            "description": "",
+            "shutdown": false,
+            "switchportMode": "dynamic auto",
+            "accessVlan": 1,
+            "trunkAllowedVlans": "1-4094"
+          }
+        },
+        "startupConfig": {
+          "hostname": "SW-2",
+          "ip": "",
+          "subnetMask": "",
+          "vlans": {
+            "1": {
+              "id": 1,
+              "name": "default",
+              "status": "active"
+            }
+          },
+          "ifaceConfig": {
+            "Fa0/1": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Fa0/2": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Fa0/3": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Fa0/4": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Fa0/5": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Fa0/6": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Gi0/1": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            },
+            "Gi0/2": {
+              "ip": null,
+              "mask": null,
+              "dot1qVlan": null,
+              "description": "",
+              "shutdown": false,
+              "switchportMode": "dynamic auto",
+              "accessVlan": 1,
+              "trunkAllowedVlans": "1-4094"
+            }
+          }
+        },
+        "unsavedChanges": false,
+        "logs": [
+          "Basic Switch console0 is now available.",
+          "Press RETURN to get started.",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "n_exewxt",
+      "type": "endpoint",
+      "name": "PC-1",
+      "x": 1227.0562995952082,
+      "y": 587.1119809743792,
+      "ip": "192.168.10.2",
+      "subnetMask": "255.255.255.0"
+    },
+    {
+      "id": "n_3dgrxx",
+      "type": "endpoint",
+      "name": "PC-2",
+      "x": 1031.1402515907946,
+      "y": 741.3308527995166,
+      "ip": "192.168.10.3",
+      "subnetMask": "255.255.255.0"
+    },
+    {
+      "id": "n_2uu8mj",
+      "type": "endpoint",
+      "name": "PC-3",
+      "x": 135.12769355872206,
+      "y": 253.47949374659123,
+      "ip": "192.168.20.3",
+      "subnetMask": "255.255.255.0"
+    },
+    {
+      "id": "n_b3dsii",
+      "type": "endpoint",
+      "name": "PC-4",
+      "x": 346.7689379637261,
+      "y": 83.86055749496023,
+      "ip": "192.168.20.2",
+      "subnetMask": "255.255.255.0"
+    }
+  ],
+  "links": [
+    {
+      "id": "l_16fsyr",
+      "from": "n_b3dsii",
+      "fromIf": "Eth0",
+      "to": "n_1hgqze",
+      "toIf": "Fa0/1"
+    },
+    {
+      "id": "l_3px5mq",
+      "from": "n_2uu8mj",
+      "fromIf": "Eth0",
+      "to": "n_1hgqze",
+      "toIf": "Fa0/2"
+    },
+    {
+      "id": "l_cn0q8r",
+      "from": "n_1hgqze",
+      "fromIf": "Gi0/1",
+      "to": "n_mc9au0",
+      "toIf": "Gig0/0"
+    },
+    {
+      "id": "l_mefa3n",
+      "from": "n_mc9au0",
+      "fromIf": "Gig0/1",
+      "to": "n_conuu8",
+      "toIf": "Gig0/0"
+    },
+    {
+      "id": "l_vv7lzz",
+      "from": "n_conuu8",
+      "fromIf": "Gig0/1",
+      "to": "n_wwgrzb",
+      "toIf": "Gig0/0"
+    },
+    {
+      "id": "l_wiyilr",
+      "from": "n_wwgrzb",
+      "fromIf": "Gig0/1",
+      "to": "n_trir4k",
+      "toIf": "Gi0/1"
+    },
+    {
+      "id": "l_buqhde",
+      "from": "n_trir4k",
+      "fromIf": "Fa0/1",
+      "to": "n_3dgrxx",
+      "toIf": "Eth0"
+    },
+    {
+      "id": "l_eapa7d",
+      "from": "n_trir4k",
+      "fromIf": "Fa0/2",
+      "to": "n_exewxt",
+      "toIf": "Eth0"
+    },
+    {
+      "id": "l_scug12",
+      "from": "n_mc9au0",
+      "fromIf": "Gig0/2",
+      "to": "n_wwgrzb",
+      "toIf": "Gig0/2"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note_gmoojm",
+      "x": 1150,
+      "y": 683.25,
+      "width": 126,
+      "height": 59,
+      "text": "Subnet A:\n192.168.10.0/24"
+    },
+    {
+      "id": "note_dh6ziy",
+      "x": 89,
+      "y": 94.25,
+      "width": 127,
+      "height": 62,
+      "text": "Subnet B:\n192.168.20.0/24"
+    },
+    {
+      "id": "note_0icu37",
+      "x": 464,
+      "y": 138.25,
+      "width": 114,
+      "height": 96,
+      "text": "198.51.100.0/31\n255.255.255.252\n0.0.0.1\n.0 --- .1"
+    },
+    {
+      "id": "note_dapshp",
+      "x": 845,
+      "y": 152.25,
+      "width": 130,
+      "height": 90,
+      "text": "198.51.100.2/31\n255.255.255.254\n0.0.0.1\n.2 --- .3"
+    },
+    {
+      "id": "note_gznltv",
+      "x": 1140,
+      "y": 459.25,
+      "width": 75,
+      "height": 38,
+      "text": "Area 0"
+    },
+    {
+      "id": "note_a2siv5",
+      "x": 168,
+      "y": 335.25,
+      "width": 79,
+      "height": 43,
+      "text": "Area 1"
+    },
+    {
+      "id": "note_li70zr",
+      "x": 644,
+      "y": 439.25,
+      "width": 125,
+      "height": 91,
+      "text": "Tunnel:\n203.0.113.42/31\n255.255.255.254\n.42 --- .43"
+    }
+  ],
+  "dialogPosition": {
+    "left": 819,
+    "top": 63
+  }
+}
